@@ -99,7 +99,7 @@ const ExportButton = () => {
               onClick={() => setIsOpen(false)}
             />
             <motion.div
-              className={`absolute right-0 mt-2 w-48 rounded-xl shadow-lg border z-20 overflow-hidden ${
+              className={`absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-xl shadow-lg border z-20 overflow-hidden ${
                 darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
               }`}
               initial={{ opacity: 0, y: -10, scale: 0.95 }}

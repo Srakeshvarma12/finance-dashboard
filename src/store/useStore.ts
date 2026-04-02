@@ -45,7 +45,7 @@ const useStore = create<AppStore>()(
       updateTransaction: (id: number, updates: Partial<Transaction>) => {
         set((state) => ({
           transactions: state.transactions.map((t) =>
-            t.id === id ? { ...t, ...updates } : t
+            String(t.id) === String(id) ? { ...t, ...updates } : t
           )
         }));
         toast.info('Transaction updated successfully', {
@@ -54,9 +54,9 @@ const useStore = create<AppStore>()(
       },
 
       deleteTransaction: (id: number) => {
-        const transaction = get().transactions.find(t => t.id === id);
+        const transaction = get().transactions.find(t => String(t.id) === String(id));
         set((state) => ({
-          transactions: state.transactions.filter((t) => t.id !== id)
+          transactions: state.transactions.filter((t) => String(t.id) !== String(id))
         }));
         toast.error('Transaction deleted', {
           description: transaction?.description || 'Transaction removed',

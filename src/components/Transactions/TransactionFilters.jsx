@@ -63,9 +63,9 @@ const TransactionFilters = () => {
 
       {/* Expandable Filters */}
       <AnimatePresence>
-        {(isExpanded || typeof window !== 'undefined') && (
+        {isExpanded && (
           <motion.div
-            className="md:block overflow-hidden"
+            className="md:hidden overflow-hidden"
             initial={false}
             animate={{ height: isExpanded ? 'auto' : 0, opacity: isExpanded ? 1 : 0 }}
             transition={{ duration: 0.2 }}
@@ -128,9 +128,13 @@ const TransactionFilters = () => {
               {/* Reset Button */}
               <div className="flex items-end">
                 <button
+                  type="button"
                   onClick={resetFilters}
+                  disabled={!hasActiveFilters}
                   className={`w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                    darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
+                    hasActiveFilters
+                      ? (darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100')
+                      : 'text-gray-400 opacity-50 cursor-not-allowed'
                   }`}
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -144,9 +148,12 @@ const TransactionFilters = () => {
 
       {/* Desktop Always Visible Filters */}
       <div className="hidden md:block p-4 pt-0">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-400" />
+        <div className="grid grid-cols-4 gap-4">
+          {/* Category Filter */}
+          <div>
+            <label className={`block text-xs font-medium mb-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+              Category
+            </label>
             <select
               value={filters.category}
               onChange={(e) => setFilters({ category: e.target.value })}
@@ -159,40 +166,59 @@ const TransactionFilters = () => {
             </select>
           </div>
 
-          <select
-            value={filters.type}
-            onChange={(e) => setFilters({ type: e.target.value })}
-            className={selectClass}
-          >
-            <option value="">All Types</option>
-            <option value="income">Income</option>
-            <option value="expense">Expense</option>
-          </select>
-
-          <select
-            value={`${filters.sortBy}-${filters.sortOrder}`}
-            onChange={(e) => {
-              const [sortBy, sortOrder] = e.target.value.split('-');
-              setFilters({ sortBy, sortOrder });
-            }}
-            className={selectClass}
-          >
-            <option value="date-desc">Newest First</option>
-            <option value="date-asc">Oldest First</option>
-            <option value="amount-desc">Highest Amount</option>
-            <option value="amount-asc">Lowest Amount</option>
-            <option value="category-asc">Category A-Z</option>
-          </select>
-
-          {hasActiveFilters && (
-            <button
-              onClick={resetFilters}
-              className="flex items-center gap-1 px-3 py-2 text-sm text-blue-500 hover:text-blue-600"
+          {/* Type Filter */}
+          <div>
+            <label className={`block text-xs font-medium mb-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+              Type
+            </label>
+            <select
+              value={filters.type}
+              onChange={(e) => setFilters({ type: e.target.value })}
+              className={selectClass}
             >
-              <X className="w-3 h-3" />
-              Clear filters
+              <option value="">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          {/* Sort By Filter */}
+          <div>
+            <label className={`block text-xs font-medium mb-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+              Sort By
+            </label>
+            <select
+              value={`${filters.sortBy}-${filters.sortOrder}`}
+              onChange={(e) => {
+                const [sortBy, sortOrder] = e.target.value.split('-');
+                setFilters({ sortBy, sortOrder });
+              }}
+              className={selectClass}
+            >
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="amount-desc">Highest Amount</option>
+              <option value="amount-asc">Lowest Amount</option>
+              <option value="category-asc">Category A-Z</option>
+            </select>
+          </div>
+
+          {/* Reset Button */}
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={resetFilters}
+              disabled={!hasActiveFilters}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ml-auto ${
+                hasActiveFilters
+                  ? (darkMode ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100')
+                  : 'text-gray-400 opacity-50 cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span className="text-sm">Reset</span>
             </button>
-          )}
+          </div>
         </div>
       </div>
     </div>

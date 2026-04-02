@@ -4,6 +4,7 @@ import { TrendingUp, TrendingDown, AlertCircle, DollarSign, PieChart, Calendar }
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import useStore from '../../store/useStore';
 import { categories } from '../../data/mockData';
+import EmptyState from '../common/EmptyState';
 
 const InsightsPanel = () => {
   const { transactions, darkMode } = useStore();
@@ -72,6 +73,17 @@ const InsightsPanel = () => {
   const titleClass = `text-xs md:text-sm font-medium ${darkMode ? 'text-gray-400' : 'text-gray-500'}`;
   const textClass = darkMode ? 'text-white' : 'text-gray-800';
   const textSecondaryClass = darkMode ? 'text-gray-400' : 'text-gray-500';
+
+  if (transactions.length === 0) {
+    return (
+      <div className="space-y-4 md:space-y-6">
+        <h2 className={`text-xl font-semibold ${textClass}`}>Insights</h2>
+        <motion.div className={cardClass} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <EmptyState type="transactions" />
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4 md:space-y-6">

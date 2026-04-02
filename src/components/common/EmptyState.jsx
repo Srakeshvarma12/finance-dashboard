@@ -1,13 +1,7 @@
 import { motion } from 'framer-motion';
 import { FileX, RefreshCw, Search } from 'lucide-react';
 
-interface EmptyStateProps {
-  type?: 'transactions' | 'search' | 'general';
-  onReset?: () => void;
-  searchTerm?: string;
-}
-
-const EmptyState = ({ type = 'general', onReset, searchTerm }: EmptyStateProps) => {
+const EmptyState = ({ type = 'general', onReset, searchTerm }) => {
   const getContent = () => {
     switch (type) {
       case 'search':

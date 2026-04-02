@@ -6,9 +6,10 @@ import { categories } from '../../data/mockData';
 import TransactionFilters from './TransactionFilters';
 import TransactionModal from './TransactionModal';
 import ExportButton from './ExportButton';
+import EmptyState from '../common/EmptyState';
 
 const TransactionList = () => {
-  const { role, getFilteredTransactions, deleteTransaction, darkMode } = useStore();
+  const { role, getFilteredTransactions, deleteTransaction, darkMode, filters, resetFilters } = useStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
 
@@ -169,83 +170,85 @@ const TransactionList = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.1 }}
       >
-        {/* Desktop Table View */}
-        <div className="hidden lg:block overflow-x-auto">
-          <table className="w-full">
-            <thead className={darkMode ? 'bg-gray-700 border-b border-gray-600' : 'bg-gray-50 border-b border-gray-100'}>
-              <tr>
-                <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Date</th>
-                <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Description</th>
-                <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Category</th>
-                <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Type</th>
-                <th className={`text-right px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Amount</th>
-                {role === 'admin' && <th className={`text-right px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Actions</th>}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
+        {transactions.length === 0 ? (
+          <EmptyState 
+            type={(filters.search || filters.category || filters.type) ? 'search' : 'transactions'}
+            searchTerm={filters.search}
+            onReset={(filters.search || filters.category || filters.type) ? resetFilters : undefined}
+          />
+        ) : (
+          <>
+            {/* Desktop Table View */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full">
+                <thead className={darkMode ? 'bg-gray-700 border-b border-gray-600' : 'bg-gray-50 border-b border-gray-100'}>
+                  <tr>
+                    <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Date</th>
+                    <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Description</th>
+                    <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Category</th>
+                    <th className={`text-left px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Type</th>
+                    <th className={`text-right px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Amount</th>
+                    {role === 'admin' && <th className={`text-right px-4 py-3 text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-300' : 'text-gray-500'}`}>Actions</th>}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  <AnimatePresence>
+                    {transactions.map((transaction) => (
+                      <motion.tr
+                        key={transaction.id}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className={`transition-colors ${darkMode ? 'hover:bg-gray-700' : 'hover:bg-gray-50'}`}
+                      >
+                        <td className={`px-4 py-3 text-sm whitespace-nowrap ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                          {formatDate(transaction.date)}
+                        </td>
+                        <td className={`px-4 py-3 text-sm font-medium ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+                          {transaction.description}
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <span className="inline-flex px-2 py-1 text-xs font-medium rounded-full" style={{ backgroundColor: `${getCategoryColor(transaction.category)}20`, color: getCategoryColor(transaction.category) }}>
+                            {getCategoryName(transaction.category)}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap text-sm">
+                          <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${transaction.type === 'income' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                            {transaction.type.charAt(0).toUpperCase() + transaction.type.slice(1)}
+                          </span>
+                        </td>
+                        <td className={`px-4 py-3 text-sm font-semibold text-right ${transaction.type === 'income' ? 'text-green-500' : 'text-red-500'}`}>
+                          {transaction.type === 'income' ? '+' : '-'}{formatCurrency(transaction.amount)}
+                        </td>
+                        {role === 'admin' && (
+                          <td className="px-4 py-3 whitespace-nowrap text-right">
+                            <div className="flex items-center justify-end gap-1">
+                              <button onClick={() => handleEdit(transaction)} className={`p-2 rounded-lg ${darkMode ? 'text-gray-400 hover:text-blue-400 hover:bg-gray-600' : 'text-gray-400 hover:text-blue-500 hover:bg-blue-50'}`}>
+                                <Edit2 className="w-4 h-4" />
+                              </button>
+                              <button onClick={() => handleDelete(transaction.id)} className={`p-2 rounded-lg ${darkMode ? 'text-gray-400 hover:text-red-400 hover:bg-gray-600' : 'text-gray-400 hover:text-red-500 hover:bg-red-50'}`}>
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        )}
+                      </motion.tr>
+                    ))}
+                  </AnimatePresence>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile/Tablet Card View */}
+            <div className="lg:hidden p-4">
               <AnimatePresence>
                 {transactions.map((transaction, index) => (
-                  <motion.tr
-                    key={transaction.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className={`transition-colors ${darkMode ? 'hover:bg-gray-700' : 'hover:bg-gray-50'}`}
-                  >
-                    <td className={`px-4 py-3 text-sm whitespace-nowrap ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                      {formatDate(transaction.date)}
-                    </td>
-                    <td className={`px-4 py-3 text-sm font-medium ${darkMode ? 'text-white' : 'text-gray-800'}`}>
-                      {transaction.description}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="inline-flex px-2 py-1 text-xs font-medium rounded-full" style={{ backgroundColor: `${getCategoryColor(transaction.category)}20`, color: getCategoryColor(transaction.category) }}>
-                        {getCategoryName(transaction.category)}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-sm">
-                      <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${transaction.type === 'income' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                        {transaction.type.charAt(0).toUpperCase() + transaction.type.slice(1)}
-                      </span>
-                    </td>
-                    <td className={`px-4 py-3 text-sm font-semibold text-right ${transaction.type === 'income' ? 'text-green-500' : 'text-red-500'}`}>
-                      {transaction.type === 'income' ? '+' : '-'}{formatCurrency(transaction.amount)}
-                    </td>
-                    {role === 'admin' && (
-                      <td className="px-4 py-3 whitespace-nowrap text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <button onClick={() => handleEdit(transaction)} className={`p-2 rounded-lg ${darkMode ? 'text-gray-400 hover:text-blue-400 hover:bg-gray-600' : 'text-gray-400 hover:text-blue-500 hover:bg-blue-50'}`}>
-                            <Edit2 className="w-4 h-4" />
-                          </button>
-                          <button onClick={() => handleDelete(transaction.id)} className={`p-2 rounded-lg ${darkMode ? 'text-gray-400 hover:text-red-400 hover:bg-gray-600' : 'text-gray-400 hover:text-red-500 hover:bg-red-50'}`}>
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </td>
-                    )}
-                  </motion.tr>
+                  <TransactionCard key={transaction.id} transaction={transaction} index={index} />
                 ))}
               </AnimatePresence>
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile/Tablet Card View */}
-        <div className="lg:hidden p-4">
-          {transactions.length > 0 ? (
-            <AnimatePresence>
-              {transactions.map((transaction, index) => (
-                <TransactionCard key={transaction.id} transaction={transaction} index={index} />
-              ))}
-            </AnimatePresence>
-          ) : (
-            <div className="py-12 text-center">
-              <Search className="w-12 h-12 mx-auto text-gray-300 mb-3" />
-              <p className="text-gray-400">No transactions found</p>
-              <p className="text-sm text-gray-500 mt-1">Try adjusting your filters</p>
             </div>
-          )}
-        </div>
+          </>
+        )}
       </motion.div>
 
       <TransactionModal

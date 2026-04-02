@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import useStore from '../../store/useStore';
 import { categories } from '../../data/mockData';
+import EmptyState from '../common/EmptyState';
 
 const SpendingBreakdown = () => {
   const { transactions, darkMode } = useStore();
@@ -81,9 +82,9 @@ const SpendingBreakdown = () => {
       </div>
 
       {chartData.length > 0 ? (
-        <div className="h-48 md:h-72">
+        <div className="h-[260px] md:h-72">
           <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
+            <PieChart margin={{ top: 20, right: 0, bottom: 20, left: 0 }}>
               <Pie
                 data={chartData}
                 cx="50%"
@@ -121,9 +122,7 @@ const SpendingBreakdown = () => {
           </ResponsiveContainer>
         </div>
       ) : (
-        <div className="h-48 md:h-72 flex items-center justify-center">
-          <p className="text-gray-400">No expense data</p>
-        </div>
+        <EmptyState type="transactions" />
       )}
 
       {/* Mobile-friendly category list */}
