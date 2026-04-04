@@ -104,12 +104,12 @@ const QuickAddButton = () => {
 
             {/* Modal */}
             <motion.div
-              className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md p-6 rounded-2xl shadow-2xl ${
+              className={`fixed top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md p-6 rounded-2xl shadow-2xl ${
                 darkMode ? 'bg-gray-800 border border-gray-700' : 'bg-white border border-gray-100'
               }`}
-              initial={{ opacity: 0, scale: 0.9, y: '-45%' }}
+              initial={{ opacity: 0, scale: 0.9, y: '-40%' }}
               animate={{ opacity: 1, scale: 1, y: '-50%' }}
-              exit={{ opacity: 0, scale: 0.9, y: '-45%' }}
+              exit={{ opacity: 0, scale: 0.9, y: '-40%' }}
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className={`text-lg font-semibold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
