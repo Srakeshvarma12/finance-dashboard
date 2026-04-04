@@ -104,20 +104,22 @@ const QuickAddButton = () => {
 
             {/* Modal */}
             <motion.div
-              className={`fixed top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md p-6 rounded-2xl shadow-2xl ${
+              className={`fixed md:top-1/2 left-1/2 -translate-x-1/2 md:-translate-y-1/2 z-50 w-full md:max-w-md p-4 md:p-6 rounded-2xl shadow-2xl ${
                 darkMode ? 'bg-gray-800 border border-gray-700' : 'bg-white border border-gray-100'
               }`}
-              initial={{ opacity: 0, scale: 0.9, y: '-40%' }}
+              style={{ top: '50%' }}
+              initial={{ opacity: 0, scale: 0.9, y: '-45%' }}
               animate={{ opacity: 1, scale: 1, y: '-50%' }}
-              exit={{ opacity: 0, scale: 0.9, y: '-40%' }}
+              exit={{ opacity: 0, scale: 0.9, y: '-45%' }}
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className={`text-lg font-semibold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
                   Quick Add Transaction
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className={`p-2 rounded-xl ${darkMode ? 'hover:bg-gray-700 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}
+                  className={`p-2 rounded-xl bg-gray-500/20 hover:bg-gray-500/40 ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -223,8 +225,19 @@ const QuickAddButton = () => {
                   Add Transaction
                 </motion.button>
 
-                {/* Keyboard hint */}
-                <p className={`text-xs text-center ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
+                {/* Cancel Button for Mobile */}
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className={`w-full py-3 rounded-xl font-medium ${
+                    darkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  Cancel
+                </button>
+
+                {/* Keyboard hint - hidden on mobile */}
+                <p className={`text-xs text-center hidden md:block ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
                   Press <span className="font-medium">Esc</span> to close
                 </p>
               </form>
