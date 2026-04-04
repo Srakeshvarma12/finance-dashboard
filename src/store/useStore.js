@@ -150,6 +150,11 @@ const useStore = create(
         darkMode: state.darkMode,
         customBudget: state.customBudget,
       }),
+      onRehydrateStorage: () => (state, error) => {
+        if (error) {
+          console.error('Rehydration error:', error);
+        }
+      },
     }
   )
 );
