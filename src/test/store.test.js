@@ -43,7 +43,7 @@ describe('useStore', () => {
 
     it('should reset filters to default', () => {
       const { setFilters, resetFilters } = useStore.getState();
-      setFilters({ search: 'test', category: 'food', type: 'expense' });
+      setFilters({ search: 'test', category: 'food', type: 'expense', dateFrom: '2026-01-01', dateTo: '2026-03-31' });
       resetFilters();
       expect(useStore.getState().filters).toEqual({
         search: '',
@@ -51,6 +51,8 @@ describe('useStore', () => {
         type: '',
         sortBy: 'date',
         sortOrder: 'desc',
+        dateFrom: '',
+        dateTo: '',
       });
     });
   });
@@ -62,7 +64,7 @@ describe('useStore', () => {
       description: 'Test Transaction',
       amount: -50,
       category: 'food',
-      type: 'expense' as const,
+      type: 'expense',
     };
 
     it('should add transaction', () => {

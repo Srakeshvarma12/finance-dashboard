@@ -8,9 +8,13 @@ const Header = ({ onMenuClick }) => {
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
 
   return (
-    <header className={`border-b px-3 md:px-6 py-2 md:py-4 flex items-center justify-between ${
-      darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
+    <header className={`sticky top-0 z-50 border-b px-3 md:px-6 py-2 md:py-4 flex items-center justify-between ${
+      darkMode
+        ? 'bg-gray-800/80 border-gray-700 backdrop-blur-xl'
+        : 'bg-white/70 border-white/50 backdrop-blur-xl'
     }`}>
+      {/* Glossy shine effect */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent" />
       {/* Mobile: Menu Button + Title */}
       <div className="flex items-center gap-2 md:gap-3">
         <button
@@ -39,10 +43,10 @@ const Header = ({ onMenuClick }) => {
 
       {/* Controls - Fully Responsive */}
       <div className="flex items-center gap-1 md:gap-3">
-        {/* Dark Mode Toggle - Icon Only */}
+        {/* Dark Mode Toggle - Glass Button */}
         <motion.button
           onClick={toggleDarkMode}
-          className={`p-2 rounded-lg ${darkMode ? 'bg-yellow-500 hover:bg-yellow-400' : 'bg-gray-700 hover:bg-gray-600'}`}
+          className={`p-2 rounded-xl ${darkMode ? 'glass-btn-dark' : 'glass-btn'}`}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -51,7 +55,7 @@ const Header = ({ onMenuClick }) => {
             animate={{ rotate: darkMode ? 180 : 0 }}
             transition={{ duration: 0.3 }}
           >
-            {darkMode ? <Sun className="w-4 h-4 text-gray-900" /> : <Moon className="w-4 h-4 text-white" />}
+            {darkMode ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-gray-700" />}
           </motion.div>
         </motion.button>
 
@@ -59,10 +63,10 @@ const Header = ({ onMenuClick }) => {
         <div className="relative">
           <button
             onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
-            className={`flex items-center gap-1 px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium border transition-colors ${
+            className={`flex items-center gap-1 px-2 md:px-3 py-1.5 md:py-2 rounded-xl text-xs md:text-sm font-medium transition-colors ${
               darkMode
-                ? 'bg-gray-700 border-gray-600 text-white hover:bg-gray-600'
-                : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                ? 'glass-btn-dark text-white'
+                : 'glass-btn text-gray-700'
             }`}
           >
             <User className="w-3 h-3 md:w-4 md:h-4" />
@@ -78,8 +82,8 @@ const Header = ({ onMenuClick }) => {
                 onClick={() => setIsRoleDropdownOpen(false)}
               />
               <motion.div
-                className={`absolute right-0 mt-1 w-32 md:w-36 rounded-lg shadow-lg border z-20 overflow-hidden ${
-                  darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
+                className={`absolute right-0 mt-1 w-32 md:w-36 rounded-xl shadow-xl border backdrop-blur-md z-20 overflow-hidden ${
+                  darkMode ? 'bg-gray-800/90 border-gray-600/50' : 'bg-white/90 border-gray-100/50'
                 }`}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}

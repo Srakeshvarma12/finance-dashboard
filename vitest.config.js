@@ -7,12 +7,12 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    setupFiles: ['./src/test/setup.js'],
+    include: ['src/**/*.{test,spec}.{js,mjs,cjs,jsx}'],
     coverage: {
       reporter: ['text', 'json', 'html'],
-      include: ['src/**/*.{js,jsx,ts,tsx}'],
-      exclude: ['src/test/', 'src/types/', 'src/main.tsx'],
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/test/'],
     },
   },
 });

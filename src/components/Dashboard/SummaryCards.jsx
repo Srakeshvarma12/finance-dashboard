@@ -67,10 +67,10 @@ const SummaryCards = () => {
         <motion.div
           key={index}
           variants={cardVariants}
-          className={`relative overflow-hidden rounded-2xl p-4 md:p-6 shadow-lg border transition-all hover:shadow-xl hover:scale-[1.02] cursor-default ${
+          className={`relative overflow-hidden rounded-2xl p-4 md:p-6 shadow-lg border transition-all hover:shadow-xl hover:scale-[1.02] cursor-default backdrop-blur-sm ${
             darkMode
-              ? 'bg-gray-800 border-gray-700'
-              : `bg-gradient-to-br ${card.bgGradient} border-gray-100`
+              ? 'bg-gray-800/80 border-gray-700'
+              : `bg-gradient-to-br ${card.bgGradient} border-gray-100/50`
           }`}
           whileHover={{ y: -4 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}

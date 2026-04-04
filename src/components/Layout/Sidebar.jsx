@@ -31,7 +31,7 @@ const Sidebar = ({ activeView, setActiveView, isOpen, onClose }) => {
               </h2>
               <button
                 onClick={onClose}
-                className={`p-2 rounded-lg ${darkMode ? 'hover:bg-gray-700 text-white' : 'hover:bg-gray-100 text-gray-800'}`}
+                className={`p-2 rounded-xl ${darkMode ? 'glass-btn-dark' : 'glass-btn'}`}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -42,12 +42,12 @@ const Sidebar = ({ activeView, setActiveView, isOpen, onClose }) => {
                   <motion.button
                     key={item.id}
                     onClick={() => setActiveView(item.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                       activeView === item.id
                         ? 'bg-blue-500 text-white'
                         : darkMode
-                          ? 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-800'
+                          ? 'glass-btn-dark text-gray-300'
+                          : 'glass-btn text-gray-600'
                     }`}
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -76,12 +76,12 @@ const Sidebar = ({ activeView, setActiveView, isOpen, onClose }) => {
               <motion.button
                 key={item.id}
                 onClick={() => setActiveView(item.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                   activeView === item.id
                     ? 'bg-blue-500 text-white'
                     : darkMode
-                      ? 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-800'
+                      ? 'glass-btn-dark text-gray-300'
+                      : 'glass-btn text-gray-600'
                 }`}
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}

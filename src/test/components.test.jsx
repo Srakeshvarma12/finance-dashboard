@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 
 // Mock components for testing
@@ -46,7 +45,7 @@ describe('Components', () => {
 describe('Utils', () => {
   describe('formatCurrency', () => {
     it('should format USD correctly', () => {
-      const formatCurrency = (amount: number) => {
+      const formatCurrency = (amount) => {
         return new Intl.NumberFormat('en-US', {
           style: 'currency',
           currency: 'USD',
@@ -61,7 +60,7 @@ describe('Utils', () => {
 
   describe('formatDate', () => {
     it('should format date correctly', () => {
-      const formatDate = (dateStr: string) => {
+      const formatDate = (dateStr) => {
         return new Date(dateStr).toLocaleDateString('en-US', {
           month: 'short',
           day: 'numeric',

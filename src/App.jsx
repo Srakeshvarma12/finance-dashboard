@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Layout from './components/Layout/Layout';
 import Dashboard from './pages/Dashboard';
 import ErrorBoundary from './components/common/ErrorBoundary';
+import QuickAddButton from './components/Layout/QuickAddButton';
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard');
@@ -13,6 +14,7 @@ function App() {
       <Layout activeView={activeView} setActiveView={setActiveView}>
         <Dashboard activeView={activeView} />
       </Layout>
+      <QuickAddButton />
       <Toaster
         position="top-right"
         expand={false}

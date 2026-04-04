@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SummaryCards from '../components/Dashboard/SummaryCards';
 import BalanceTrendChart from '../components/Dashboard/BalanceTrendChart';
 import SpendingBreakdown from '../components/Dashboard/SpendingBreakdown';
+import RecentTransactions from '../components/Dashboard/RecentTransactions';
+import BudgetProgress from '../components/Dashboard/BudgetProgress';
 import TransactionList from '../components/Transactions/TransactionList';
 import InsightsPanel from '../components/Insights/InsightsPanel';
 import useStore from '../store/useStore';
@@ -41,6 +43,8 @@ const Dashboard = ({ activeView }) => {
         <h2 className={`text-xl font-semibold mb-6 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
           Dashboard Overview
         </h2>
+
+        {/* Summary Cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,7 +52,19 @@ const Dashboard = ({ activeView }) => {
         >
           <SummaryCards />
         </motion.div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+        {/* Budget Progress - New! */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mb-6"
+        >
+          <BudgetProgress />
+        </motion.div>
+
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -64,6 +80,15 @@ const Dashboard = ({ activeView }) => {
             <SpendingBreakdown />
           </motion.div>
         </div>
+
+        {/* Recent Transactions - New! */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+        >
+          <RecentTransactions />
+        </motion.div>
       </motion.div>
     );
   };

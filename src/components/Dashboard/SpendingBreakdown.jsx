@@ -55,7 +55,7 @@ const SpendingBreakdown = () => {
 
   return (
     <motion.div
-      className={`rounded-2xl p-4 md:p-6 shadow-lg border transition-colors ${
+      className={`rounded-2xl p-4 md:p-6 shadow-lg border transition-colors card-hover ${
         darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'
       }`}
       initial={{ opacity: 0, y: 20 }}
@@ -100,13 +100,15 @@ const SpendingBreakdown = () => {
                 ))}
               </Pie>
               <Tooltip
-                formatter={(value) => [formatCurrency(value), 'Amount']}
+                formatter={(value, name) => [formatCurrency(value), name]}
                 contentStyle={{
                   backgroundColor: darkMode ? '#1f2937' : '#fff',
                   border: `1px solid ${darkMode ? '#374151' : '#e2e8f0'}`,
                   borderRadius: '12px',
                   fontSize: '12px',
+                  color: darkMode ? '#fff' : '#1e293b',
                 }}
+                labelStyle={{ color: darkMode ? '#9ca3af' : '#64748b' }}
               />
               <Legend
                 layout="horizontal"

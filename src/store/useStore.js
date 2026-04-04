@@ -13,12 +13,16 @@ const useStore = create(
         type: '',
         sortBy: 'date',
         sortOrder: 'desc',
+        dateFrom: '',
+        dateTo: '',
       },
       role: 'viewer',
       darkMode: false,
+      customBudget: null,
 
       setRole: (role) => set({ role }),
       toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
+      setCustomBudget: (budget) => set({ customBudget: budget }),
 
       setFilters: (filters) => set((state) => ({
         filters: { ...state.filters, ...filters }
@@ -31,6 +35,8 @@ const useStore = create(
           type: '',
           sortBy: 'date',
           sortOrder: 'desc',
+          dateFrom: '',
+          dateTo: '',
         }
       }),
 
@@ -73,6 +79,7 @@ const useStore = create(
         const { transactions, filters } = get();
         let filtered = [...transactions];
 
+        // Search filter
         if (filters.search) {
           const search = filters.search.toLowerCase();
           filtered = filtered.filter((t) =>
@@ -80,14 +87,25 @@ const useStore = create(
           );
         }
 
+        // Category filter
         if (filters.category) {
           filtered = filtered.filter((t) => t.category === filters.category);
         }
 
+        // Type filter
         if (filters.type) {
           filtered = filtered.filter((t) => t.type === filters.type);
         }
 
+        // Date range filter
+        if (filters.dateFrom) {
+          filtered = filtered.filter((t) => new Date(t.date) >= new Date(filters.dateFrom));
+        }
+        if (filters.dateTo) {
+          filtered = filtered.filter((t) => new Date(t.date) <= new Date(filters.dateTo));
+        }
+
+        // Sorting
         filtered.sort((a, b) => {
           let comparison = 0;
           if (filters.sortBy === 'date') {
@@ -130,6 +148,7 @@ const useStore = create(
         transactions: state.transactions,
         role: state.role,
         darkMode: state.darkMode,
+        customBudget: state.customBudget,
       }),
     }
   )

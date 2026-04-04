@@ -70,10 +70,10 @@ const ExportButton = () => {
     <div className="relative" ref={dropdownRef}>
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+        className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-colors ${
           darkMode
-            ? 'bg-gray-700 text-gray-200 hover:bg-gray-600 border border-gray-600'
-            : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
+            ? 'glass-btn-dark text-gray-200'
+            : 'glass-btn text-gray-700'
         }`}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
@@ -111,8 +111,8 @@ const ExportButton = () => {
                 onClick={exportToCSV}
                 className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
                   darkMode
-                    ? 'hover:bg-gray-700 text-gray-200'
-                    : 'hover:bg-gray-50 text-gray-700'
+                    ? 'hover:bg-gray-700/80 text-gray-200'
+                    : 'hover:bg-gray-50/80 text-gray-700'
                 }`}
               >
                 <FileSpreadsheet className="w-4 h-4 text-green-500" />
@@ -122,8 +122,8 @@ const ExportButton = () => {
                 onClick={exportToJSON}
                 className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
                   darkMode
-                    ? 'hover:bg-gray-700 text-gray-200'
-                    : 'hover:bg-gray-50 text-gray-700'
+                    ? 'hover:bg-gray-700/80 text-gray-200'
+                    : 'hover:bg-gray-50/80 text-gray-700'
                 }`}
               >
                 <FileJson className="w-4 h-4 text-blue-500" />
