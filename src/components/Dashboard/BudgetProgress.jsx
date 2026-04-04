@@ -4,7 +4,7 @@ import { Target, TrendingDown, TrendingUp, AlertTriangle, Edit2, Check, X } from
 import useStore from '../../store/useStore';
 
 const BudgetProgress = () => {
-  const { transactions, darkMode, customBudget, setCustomBudget } = useStore();
+  const { transactions, darkMode, customBudget, setCustomBudget, role } = useStore();
   const [isEditingBudget, setIsEditingBudget] = useState(false);
   const [budgetInput, setBudgetInput] = useState('');
 
@@ -103,16 +103,18 @@ const BudgetProgress = () => {
             {status.text}
           </div>
           {/* Edit Budget Button */}
-          <button
-            onClick={() => {
-              setBudgetInput(customBudget || budgetData.budget.toString());
-              setIsEditingBudget(true);
-            }}
-            className={`p-1.5 rounded-lg ${darkMode ? 'hover:bg-gray-700 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}
-            title="Set custom budget"
-          >
-            <Edit2 className="w-4 h-4" />
-          </button>
+          {role === 'admin' && (
+            <button
+              onClick={() => {
+                setBudgetInput(customBudget || budgetData.budget.toString());
+                setIsEditingBudget(true);
+              }}
+              className={`p-1.5 rounded-lg ${darkMode ? 'hover:bg-gray-700 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}
+              title="Set custom budget"
+            >
+              <Edit2 className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
